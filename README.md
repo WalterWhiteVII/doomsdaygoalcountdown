@@ -6,6 +6,8 @@ A customizable fitness countdown for tracking progress toward a weight-loss goal
 
 [Open the live Doomsday Goal Countdown](https://sites.google.com/view/doomsdaygoalcountdown)
 
+The published site uses a black-and-emerald theme.
+
 ## Run locally
 
 Open [`doomsday_fitness_countdown.html`](./doomsday_fitness_countdown.html) in a modern browser. The page loads Tailwind CSS and its fonts from the internet. Goal settings and progress are saved in the browser's local storage.
