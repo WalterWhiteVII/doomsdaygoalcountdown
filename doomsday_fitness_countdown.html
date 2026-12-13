@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown Lock Screen — Lose 8 KGs in 2 Months</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat (Geometric Header) & Space Mono / JetBrains Mono (Tabular Digits) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#030504',
+            emeraldGlow: '#22c55e',
+            neonGreen: '#39ff14',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base obsidian styling */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #030504;
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Cinematic volumetric pulse animation */
+    @keyframes volumetricPulse {
+      0%, 100% {
+        opacity: 0.72;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.96;
+        transform: scale(1.03);
+      }
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes activeMilestonePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+      }
+    }
+
+    .volumetric-glow {
+      animation: volumetricPulse 7s ease-in-out infinite;
+      transform-origin: center center;
+    }
+
+    .active-dot-pulse {
+      animation: activeMilestonePulse 2.2s infinite;
+    }
+
+    /* Glowing typography effects */
+    .text-glow-white {
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.35), 0 0 4px rgba(255, 255, 255, 0.5);
+    }
+
+    .text-glow-green {
+      color: #2ee66b;
+      text-shadow: 0 0 22px rgba(46, 230, 107, 0.65), 0 0 6px rgba(57, 255, 20, 0.45);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Glassmorphism panels */
+    .glass-btn {
+      background: rgba(12, 18, 15, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.25s ease;
+    }
+    .glass-btn:hover {
+      background: rgba(22, 36, 28, 0.78);
+      border-color: rgba(46, 230, 107, 0.45);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.2);
+    }
+
+    .glass-panel {
+      background: rgba(7, 11, 9, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Custom sleek scrollbar for modal */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(46, 230, 107, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(46, 230, 107, 0.55);
+    }
+
+    /* Lock screen mode transitions */
+    .ui-fade {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    body.lock-mode .hide-in-lock {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(-8px);
+    }
+    body:not(.lock-mode) .show-in-lock {
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.lock-mode .show-in-lock {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col justify-between min-h-screen select-none bg-obsidian text-white">
+
+  <!-- ===================================================================== -->
+  <!-- CINEMATIC BACKDROP: SVG Architectural A-Frame / Gothic Window + Glow  -->
+  <!-- ===================================================================== -->
+  <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <!-- Deep radial green ambient light behind the window -->
+    <div class="volumetric-glow absolute inset-0" style="
+      background:
+        radial-gradient(ellipse 46% 52% at 50% 34%, rgba(34, 197, 94, 0.34) 0%, rgba(16, 120, 56, 0.14) 38%, rgba(3, 5, 4, 0) 74%),
+        radial-gradient(circle at 22% 40%, rgba(34, 197, 94, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 80% 48%, rgba(34, 197, 94, 0.11) 0%, transparent 42%);
+    "></div>
+
+    <!-- Custom SVG Architectural A-Frame & Gothic Window Silhouette -->
+    <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Volumetric light beam gradient -->
+        <linearGradient id="beamGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#86efac" stop-opacity="0.72" />
+          <stop offset="45%" stop-color="#22c55e" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#030504" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Metallic edge highlight -->
+        <linearGradient id="metalEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4ade80" stop-opacity="0.32" />
+          <stop offset="50%" stop-color="#1f2924" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#050806" stop-opacity="1" />
+        </linearGradient>
+
+        <linearGradient id="darkMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#070a08" />
+          <stop offset="50%" stop-color="#111915" />
+          <stop offset="100%" stop-color="#050706" />
+        </linearGradient>
+
+        <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="18" />
+        </filter>
+      </defs>
+
+      <!-- Backlit Gothic Window Core Glow -->
+      <polygon points="750,30 610,415 845,415" fill="url(#beamGrad)" filter="url(#softBlur)" />
+      <!-- Left & Right side window slits glowing dimly -->
+      <ellipse cx="250" cy="370" rx="95" ry="220" fill="#22c55e" opacity="0.11" filter="url(#softBlur)" />
+      <ellipse cx="1220" cy="400" rx="85" ry="210" fill="#22c55e" opacity="0.09" filter="url(#softBlur)" />
+
+      <!-- Crisp Backlit Window Panes (Upper Center Triangle) -->
+      <polygon points="755,20 628,408 838,408" fill="#dcfce7" opacity="0.18" />
+      <polygon points="755,45 645,400 825,400" fill="#4ade80" opacity="0.18" />
+
+      <!-- Gothic Mullions / Diagonal Tracery inside the window -->
+      <g stroke="#060a08" stroke-width="11" stroke-linecap="square" opacity="0.92">
+        <line x1="742" y1="20" x2="742" y2="415" />
+        <line x1="785" y1="120" x2="785" y2="415" />
+        <line x1="690" y1="220" x2="830" y2="365" />
+        <line x1="825" y1="190" x2="665" y2="405" />
+        <line x1="742" y1="250" x2="835" y2="165" />
+      </g>
+
+      <!-- Architectural Outer Circular / Arch Frame -->
+      <circle cx="720" cy="460" r="660" fill="none" stroke="#0b110e" stroke-width="58" opacity="0.9" />
+      <circle cx="720" cy="460" r="630" fill="none" stroke="#22c55e" stroke-width="1.5" opacity="0.18" />
+
+      <!-- Massive Metallic A-Frame Beams (Inspired by Doomsday Teaser) -->
+      <!-- Left Diagonal Pillar -->
+      <polygon points="560,-30 760,-30 290,930 85,930" fill="url(#darkMetal)" stroke="url(#metalEdge)" stroke-width="3" />
+      <!-- Inner highlight bevel on Left Pillar -->
+      <line x1="756" y1="-30" x2="288" y2="930" stroke="#86efac" stroke-opacity="0.24" stroke-width="2" />
+
+      <!-- Right Vertical-Angled Pillar -->
+      <polygon points="845,-30 1075,-30 1095,930 845,930" fill="url(#darkMetal)" stroke="url(#metalEdge)" stroke-width="2.5" />
+      <line x1="846" y1="-30" x2="846" y2="930" stroke="#4ade80" stroke-opacity="0.18" stroke-width="1.5" />
+
+      <!-- Lower Diagonal Cross-Bevel (creates the dramatic dark diamond pocket for the timer) -->
+      <polygon points="845,320 1180,665 1135,715 845,420" fill="#090e0b" stroke="#4ade80" stroke-opacity="0.2" stroke-width="1.5" />
+      <polygon points="1160,685 900,940 815,940 1110,655" fill="#070b09" stroke="#86efac" stroke-opacity="0.22" stroke-width="2" />
+
+      <!-- Horizontal Window Sill / Ledge above the countdown -->
+      <rect x="550" y="405" width="320" height="22" fill="#0b110e" stroke="#4ade80" stroke-opacity="0.18" stroke-width="1" />
+      <rect x="520" y="427" width="365" height="16" fill="#060907" />
+
+      <!-- Lower Dark Portal Frame below countdown -->
+      <rect x="445" y="730" width="490" height="24" fill="#090e0b" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1" />
+      <rect x="495" y="754" width="390" height="160" fill="#030504" stroke="#22c55e" stroke-opacity="0.08" stroke-width="1" />
+    </svg>
+
+    <!-- Floating Dust Particles Canvas -->
+    <canvas id="dustCanvas" class="absolute inset-0 w-full h-full opacity-75"></canvas>
+
+    <!-- Deep Cinematic Vignette -->
+    <div class="absolute inset-0" style="
+      background: radial-gradient(circle at 50% 48%, rgba(3, 5, 4, 0.12) 20%, rgba(3, 5, 4, 0.72) 72%, rgba(2, 3, 2, 0.96) 100%);
+    "></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP BAR: Lock Screen Clock (Lock Mode) & Top-Right Action Controls    -->
+  <!-- ===================================================================== -->
+  <header class="relative z-20 w-full px-4 sm:px-8 pt-5 sm:pt-7 flex items-start justify-between">
+    <!-- Left: Subtle Status Badge (hidden in lock mode) -->
+    <div class="hide-in-lock ui-fade flex items-center gap-2.5">
+      <div class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#22c55e]"></div>
+      <span id="progressSummaryBadge" class="text-[11px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-white/70">
+        0 / 8 KG LOST
+      </span>
+    </div>
+
+    <!-- Center: Lock Screen Live Time & Date (visible ONLY in Lock Mode) -->
+    <div class="show-in-lock ui-fade fixed top-8 left-1/2 -translate-x-1/2 text-center pointer-events-none">
+      <div id="lockScreenDate" class="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-white/70 mb-1">
+        SATURDAY, DECEMBER 12
+      </div>
+      <div id="lockScreenTime" class="font-display font-bold text-5xl sm:text-6xl tracking-tight text-white/95 text-glow-white tabular-nums">
+        22:51
+      </div>
+    </div>
+
+    <!-- Right: Glassmorphism Action Buttons -->
+    <div class="hide-in-lock ui-fade flex items-center gap-2 sm:gap-3 ml-auto">
+      <!-- Edit Goal & Milestones -->
+      <button id="openSettingsBtn" title="Edit Goal & Milestones" class="glass-btn p-2.5 sm:p-3 rounded-xl text-white/85 hover:text-emerald-300 flex items-center gap-2 cursor-pointer">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Edit Goal</span>
+      </button>
+
+      <!-- Clean Lock Screen Mode -->
+      <button id="toggleLockModeBtn" title="Clean Lock Screen Mode" class="glass-btn p-2.5 sm:p-3 rounded-xl text-white/85 hover:text-emerald-300 flex items-center gap-2 cursor-pointer">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Lock Mode</span>
+      </button>
+
+      <!-- Download Wallpaper PNG -->
+      <button id="downloadWallpaperBtn" title="Download Lock Screen Wallpaper (PNG)" class="glass-btn p-2.5 sm:p-3 rounded-xl text-white/85 hover:text-emerald-300 flex items-center gap-2 cursor-pointer">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Wallpaper</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CENTERPIECE: Headline, Toggle Pill, Countdown, Milestone Track   -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-12 w-full max-w-5xl mx-auto">
+
+    <!-- Mode Toggle Pill: FINAL GOAL vs NEXT MILESTONE -->
+    <div class="hide-in-lock ui-fade mb-5 sm:mb-7 inline-flex items-center p-1 rounded-full bg-black/60 border border-white/10 backdrop-blur-md">
+      <button id="modeFinalBtn" class="px-3.5 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+        Final Goal
+      </button>
+      <button id="modeMilestoneBtn" class="px-3.5 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all cursor-pointer text-white/55 hover:text-white border border-transparent">
+        Next Milestone
+      </button>
+    </div>
+
+    <!-- Crisp Uppercase Glowing White Headline -->
+    <h1 id="goalHeadline" class="text-center font-display font-extrabold text-lg sm:text-2xl md:text-3xl tracking-[0.22em] sm:tracking-[0.26em] uppercase text-white text-glow-white mb-2 sm:mb-3 px-2">
+      LOSE 8 KGS IN 2 MONTHS
+    </h1>
+
+    <!-- Sub-caption (shows active milestone info when in Next Milestone mode) -->
+    <p id="timerSubCaption" class="text-center text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-emerald-400/85 mb-5 sm:mb-7 min-h-[1rem]">
+      TARGET: 8 KG &bull; 4 MILESTONES
+    </p>
+
+    <!-- ================================================================= -->
+    <!-- LIVE COUNTDOWN TIMER: MM : DD : HH : MM : SS                      -->
+    <!-- ================================================================= -->
+    <div class="w-full flex items-center justify-center mb-10 sm:mb-14">
+      <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr] items-start gap-x-1 sm:gap-x-3 md:gap-x-4 max-w-full">
+        <!-- MONTHS -->
+        <div class="flex flex-col items-center">
+          <span id="cdMonths" class="font-mono font-bold text-3xl sm:text-6xl md:text-7xl tracking-tight text-white text-glow-white tabular-nums leading-none">02</span>
+          <span class="mt-2 sm:mt-3 text-[8px] sm:text-[10px] md:text-xs font-bold tracking-[0.22em] uppercase text-white/70">MONTHS</span>
+        </div>
+
+        <span class="font-mono font-bold text-2xl sm:text-5xl md:text-6xl text-white/80 leading-none pt-0.5 sm:pt-1">:</span>
+
+        <!-- DAYS -->
+        <div class="flex flex-col items-center">
+          <span id="cdDays" class="font-mono font-bold text-3xl sm:text-6xl md:text-7xl tracking-tight text-white text-glow-white tabular-nums leading-none">00</span>
+          <span class="mt-2 sm:mt-3 text-[8px] sm:text-[10px] md:text-xs font-bold tracking-[0.22em] uppercase text-white/70">DAYS</span>
+        </div>
+
+        <span class="font-mono font-bold text-2xl sm:text-5xl md:text-6xl text-white/80 leading-none pt-0.5 sm:pt-1">:</span>
+
+        <!-- HOURS -->
+        <div class="flex flex-col items-center">
+          <span id="cdHours" class="font-mono font-bold text-3xl sm:text-6xl md:text-7xl tracking-tight text-white text-glow-white tabular-nums leading-none">00</span>
+          <span class="mt-2 sm:mt-3 text-[8px] sm:text-[10px] md:text-xs font-bold tracking-[0.22em] uppercase text-white/70">HOURS</span>
+        </div>
+
+        <span class="font-mono font-bold text-2xl sm:text-5xl md:text-6xl text-emerald-400/80 leading-none pt-0.5 sm:pt-1">:</span>
+
+        <!-- MINUTES (Glowing Emerald Green) -->
+        <div class="flex flex-col items-center">
+          <span id="cdMinutes" class="font-mono font-bold text-3xl sm:text-6xl md:text-7xl tracking-tight text-glow-green tabular-nums leading-none">00</span>
+          <span class="mt-2 sm:mt-3 text-[8px] sm:text-[10px] md:text-xs font-bold tracking-[0.22em] uppercase text-emerald-400/80">MINUTES</span>
+        </div>
+
+        <span class="font-mono font-bold text-2xl sm:text-5xl md:text-6xl text-emerald-400/80 leading-none pt-0.5 sm:pt-1">:</span>
+
+        <!-- SECONDS (Glowing Emerald Green) -->
+        <div class="flex flex-col items-center">
+          <span id="cdSeconds" class="font-mono font-bold text-3xl sm:text-6xl md:text-7xl tracking-tight text-glow-green tabular-nums leading-none">00</span>
+          <span class="mt-2 sm:mt-3 text-[8px] sm:text-[10px] md:text-xs font-bold tracking-[0.22em] uppercase text-emerald-400/80">SECONDS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- SLEEK MINIMALIST MILESTONE PROGRESS TRACK                         -->
+    <!-- ================================================================= -->
+    <section class="w-full max-w-3xl px-2 sm:px-4">
+      <!-- Overall Progress Bar Header -->
+      <div class="flex items-center justify-between text-[10px] sm:text-xs font-semibold tracking-[0.18em] uppercase text-white/60 mb-3">
+        <span>MILESTONE TRACK</span>
+        <span id="overallPercentLabel" class="text-emerald-400">0% COMPLETE</span>
+      </div>
+
+      <!-- Track Container -->
+      <div class="relative">
+        <!-- Background Line -->
+        <div class="hidden sm:block absolute top-4 left-0 right-0 h-[2px] bg-white/10 rounded-full"></div>
+        <!-- Glowing Active Fill Line -->
+        <div id="trackFillLine" class="hidden sm:block absolute top-4 left-0 h-[2px] bg-gradient-to-r from-emerald-500 to-green-300 shadow-[0_0_12px_#22c55e] rounded-full transition-all duration-500" style="width: 0%;"></div>
+
+        <!-- Milestone Nodes Grid -->
+        <div id="milestoneTrackGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 relative z-10">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Weight Logger (Hidden in Lock Mode) -->
+      <div class="hide-in-lock ui-fade mt-7 flex flex-wrap items-center justify-center gap-3">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/55 border border-white/10 backdrop-blur-md">
+          <span class="text-[10px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-white/60">LOGGED LOSS:</span>
+          <button id="decWeightBtn" class="w-6 h-6 rounded-full bg-white/10 hover:bg-emerald-500/30 text-white font-bold flex items-center justify-center transition cursor-pointer">-</button>
+          <span id="quickWeightDisplay" class="font-mono font-bold text-sm text-emerald-400 min-w-[4.5rem] text-center">0.0 kg</span>
+          <button id="incWeightBtn" class="w-6 h-6 rounded-full bg-white/10 hover:bg-emerald-500/30 text-white font-bold flex items-center justify-center transition cursor-pointer">+</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER / LOCK MODE HINT                                               -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-20 w-full pb-6 pt-2 text-center">
+    <p class="show-in-lock ui-fade text-[11px] font-semibold tracking-[0.22em] uppercase text-white/40">
+      TAP ANYWHERE TO REVEAL CONTROLS
+    </p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION (Replaces alert/confirm)                           -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toastMessage" class="px-5 py-2.5 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-200 text-xs font-semibold tracking-wider uppercase shadow-[0_0_24px_rgba(34,197,94,0.3)] backdrop-blur-md">
+      Saved
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SETTINGS / EDIT GOAL & MILESTONES MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="settingsModal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel w-full max-w-2xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-emerald-500/20">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10">
+        <div>
+          <h2 class="font-display font-bold text-sm sm:text-base tracking-[0.2em] uppercase text-white">
+            Edit Goal &amp; Milestones
+          </h2>
+          <p class="text-[11px] text-white/50 mt-0.5">Customize your target, duration, and milestone breakdown</p>
+        </div>
+        <button id="closeSettingsBtn" class="p-2 rounded-xl text-white/60 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-6">
+        <!-- Section 1: Main Goal Details -->
+        <div class="space-y-4">
+          <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-emerald-400">1. Main Goal</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1.5">Goal Headline</label>
+              <input id="inputGoalTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm font-semibold text-white uppercase tracking-wider" placeholder="LOSE 8 KGS IN 2 MONTHS" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1.5">Total Target Loss</label>
+              <div class="flex gap-2">
+                <input id="inputTargetAmount" type="number" step="0.5" min="0.5" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm font-mono text-white" />
+                <select id="inputUnit" class="px-3 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm font-semibold text-white">
+                  <option value="kg">kg</option>
+                  <option value="lbs">lbs</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1.5">Weight Lost So Far</label>
+              <input id="inputCurrentLost" type="number" step="0.1" min="0" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm font-mono text-white" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-1.5">Target Date</label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input id="inputTargetDate" type="date" class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 focus:border-emerald-400 focus:outline-none text-sm font-mono text-white" />
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" data-months="1" class="preset-dur-btn px-2.5 py-2 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[11px] font-semibold text-white/80 cursor-pointer">1M</button>
+                  <button type="button" data-months="2" class="preset-dur-btn px-2.5 py-2 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[11px] font-semibold text-white/80 cursor-pointer">2M</button>
+                  <button type="button" data-months="3" class="preset-dur-btn px-2.5 py-2 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[11px] font-semibold text-white/80 cursor-pointer">3M</button>
+                  <button type="button" data-months="6" class="preset-dur-btn px-2.5 py-2 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[11px] font-semibold text-white/80 cursor-pointer">6M</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Auto-Split Milestones Generator -->
+        <div class="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/20 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-emerald-300">Auto-Split Milestones</h3>
+              <p class="text-[11px] text-white/55">Evenly divide your target weight &amp; timeline</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="autoSplitCount" class="px-3 py-1.5 rounded-lg bg-black/70 border border-white/15 text-xs font-semibold text-white focus:outline-none">
+                <option value="2">2 Milestones</option>
+                <option value="4" selected>4 Milestones</option>
+                <option value="6">6 Milestones</option>
+                <option value="8">8 Milestones</option>
+              </select>
+              <button id="autoSplitBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs uppercase tracking-wider transition cursor-pointer">
+                Generate
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Full Milestone List Editor -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold tracking-[0.18em] uppercase text-emerald-400">2. Milestones</h3>
+            <button id="addMilestoneBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-emerald-500/25 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-emerald-300 transition cursor-pointer">
+              + Add Milestone
+            </button>
+          </div>
+
+          <div id="milestoneEditorList" class="space-y-2.5">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 sm:px-6 py-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 bg-black/40">
+        <button id="resetDefaultBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider text-red-400/80 hover:text-red-300 hover:bg-red-500/10 transition cursor-pointer">
+          Reset Default
+        </button>
+        <div class="flex items-center gap-2.5">
+          <button id="cancelSettingsBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider text-white/70 hover:text-white hover:bg-white/10 transition cursor-pointer">
+            Cancel
+          </button>
+          <button id="saveSettingsBtn" type="button" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs uppercase tracking-wider shadow-[0_0_18px_rgba(34,197,94,0.4)] transition cursor-pointer">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    (() => {
+      const STORAGE_KEY = 'doomsday_fitness_countdown_v1';
+
+      // Utility: Format YYYY-MM-DD in local time
+      function toDateInputString(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      // Utility: Add days to a date
+      function addDays(baseDate, days) {
+        const d = new Date(baseDate.getTime());
+        d.setDate(d.getDate() + days);
+        return d;
+      }
+
+      // Utility: Format short readable date (e.g., "DEC 27")
+      function formatShortDate(dateStr) {
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+      }
+
+      // Build Default State: Lose 8 kg in 2 months (60 days), 4 evenly split milestones
+      function createDefaultState() {
+        const now = new Date();
+        const targetDate = addDays(now, 60);
+        return {
+          title: 'LOSE 8 KGS IN 2 MONTHS',
+          targetAmount: 8,
+          unit: 'kg',
+          currentLost: 0,
+          targetDate: toDateInputString(targetDate),
+          timerMode: 'final', // 'final' | 'milestone'
+          milestones: [
+            { id: 'm1', title: 'Milestone 1', targetLoss: 2, date: toDateInputString(addDays(now, 15)), completed: false },
+            { id: 'm2', title: 'Milestone 2', targetLoss: 4, date: toDateInputString(addDays(now, 30)), completed: false },
+            { id: 'm3', title: 'Milestone 3', targetLoss: 6, date: toDateInputString(addDays(now, 45)), completed: false },
+            { id: 'm4', title: 'Final Goal', targetLoss: 8, date: toDateInputString(targetDate), completed: false },
+          ],
+        };
+      }
+
+      // Load state from localStorage safely
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.milestones)) return createDefaultState();
+          return parsed;
+        } catch (err) {
+          console.error('Failed to load state:', err);
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Failed to save state:', err);
+        }
+      }
+
+      let state = loadState();
+      let draftMilestones = [];
+      let resetConfirmArmed = false;
+
+      // DOM Elements
+      const el = {
+        goalHeadline: document.getElementById('goalHeadline'),
+        timerSubCaption: document.getElementById('timerSubCaption'),
+        progressSummaryBadge: document.getElementById('progressSummaryBadge'),
+        overallPercentLabel: document.getElementById('overallPercentLabel'),
+        trackFillLine: document.getElementById('trackFillLine'),
+        milestoneTrackGrid: document.getElementById('milestoneTrackGrid'),
+        quickWeightDisplay: document.getElementById('quickWeightDisplay'),
+        cdMonths: document.getElementById('cdMonths'),
+        cdDays: document.getElementById('cdDays'),
+        cdHours: document.getElementById('cdHours'),
+        cdMinutes: document.getElementById('cdMinutes'),
+        cdSeconds: document.getElementById('cdSeconds'),
+        lockScreenDate: document.getElementById('lockScreenDate'),
+        lockScreenTime: document.getElementById('lockScreenTime'),
+        modeFinalBtn: document.getElementById('modeFinalBtn'),
+        modeMilestoneBtn: document.getElementById('modeMilestoneBtn'),
+        openSettingsBtn: document.getElementById('openSettingsBtn'),
+        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
+        cancelSettingsBtn: document.getElementById('cancelSettingsBtn'),
+        saveSettingsBtn: document.getElementById('saveSettingsBtn'),
+        resetDefaultBtn: document.getElementById('resetDefaultBtn'),
+        toggleLockModeBtn: document.getElementById('toggleLockModeBtn'),
+        downloadWallpaperBtn: document.getElementById('downloadWallpaperBtn'),
+        settingsModal: document.getElementById('settingsModal'),
+        inputGoalTitle: document.getElementById('inputGoalTitle'),
+        inputTargetAmount: document.getElementById('inputTargetAmount'),
+        inputUnit: document.getElementById('inputUnit'),
+        inputCurrentLost: document.getElementById('inputCurrentLost'),
+        inputTargetDate: document.getElementById('inputTargetDate'),
+        autoSplitCount: document.getElementById('autoSplitCount'),
+        autoSplitBtn: document.getElementById('autoSplitBtn'),
+        addMilestoneBtn: document.getElementById('addMilestoneBtn'),
+        milestoneEditorList: document.getElementById('milestoneEditorList'),
+        decWeightBtn: document.getElementById('decWeightBtn'),
+        incWeightBtn: document.getElementById('incWeightBtn'),
+        toastContainer: document.getElementById('toastContainer'),
+        toastMessage: document.getElementById('toastMessage'),
+      };
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastMessage.textContent = msg;
+        el.toastContainer.classList.remove('opacity-0', 'translate-y-2');
+        el.toastContainer.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toastContainer.classList.add('opacity-0', 'translate-y-2');
+          el.toastContainer.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      // Find the next uncompleted milestone
+      function getNextMilestone() {
+        const sorted = [...state.milestones].sort((a, b) => a.date.localeCompare(b.date));
+        return sorted.find(m => !m.completed) || sorted[sorted.length - 1] || null;
+      }
+
+      // Compute countdown breakdown (MM : DD : HH : MM : SS)
+      function computeCountdown(targetDateStr) {
+        const now = new Date();
+        const parts = targetDateStr.split('-');
+        const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 23, 59, 59);
+        let diffMs = target.getTime() - now.getTime();
+        if (diffMs <= 0) {
+          return { months: '00', days: '00', hours: '00', minutes: '00', seconds: '00', expired: true };
+        }
+
+        // Calculate calendar months remaining accurately
+        let months = (target.getFullYear() - now.getFullYear()) * 12 + (target.getMonth() - now.getMonth());
+        const tempDate = new Date(now.getTime());
+        tempDate.setMonth(tempDate.getMonth() + months);
+        if (tempDate > target) {
+          months = Math.max(0, months - 1);
+          tempDate.setTime(now.getTime());
+          tempDate.setMonth(tempDate.getMonth() + months);
+        }
+
+        let remMs = Math.max(0, target.getTime() - tempDate.getTime());
+        const days = Math.floor(remMs / (1000 * 60 * 60 * 24));
+        remMs -= days * (1000 * 60 * 60 * 24);
+        const hours = Math.floor(remMs / (1000 * 60 * 60));
+        remMs -= hours * (1000 * 60 * 60);
+        const minutes = Math.floor(remMs / (1000 * 60));
+        remMs -= minutes * (1000 * 60);
+        const seconds = Math.floor(remMs / 1000);
+
+        return {
+          months: String(months).padStart(2, '0'),
+          days: String(days).padStart(2, '0'),
+          hours: String(hours).padStart(2, '0'),
+          minutes: String(minutes).padStart(2, '0'),
+          seconds: String(seconds).padStart(2, '0'),
+          expired: false,
+        };
+      }
+
+      // Update live timer & lock screen clock
+      function tick() {
+        const now = new Date();
+        // Lock screen clock
+        el.lockScreenDate.textContent = now.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'long',
+          day: 'numeric',
+        }).toUpperCase();
+        el.lockScreenTime.textContent = now.toLocaleTimeString('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        });
+
+        // Countdown target
+        let targetDateStr = state.targetDate;
+        if (state.timerMode === 'milestone') {
+          const nextM = getNextMilestone();
+          if (nextM) targetDateStr = nextM.date;
+        }
+
+        const cd = computeCountdown(targetDateStr);
+        el.cdMonths.textContent = cd.months;
+        el.cdDays.textContent = cd.days;
+        el.cdHours.textContent = cd.hours;
+        el.cdMinutes.textContent = cd.minutes;
+        el.cdSeconds.textContent = cd.seconds;
+      }
+
+      // Render main UI
+      function renderMainUI() {
+        el.goalHeadline.textContent = state.title || `LOSE ${state.targetAmount} ${state.unit.toUpperCase()}`;
+
+        const nextM = getNextMilestone();
+        if (state.timerMode === 'final') {
+          el.modeFinalBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          el.modeMilestoneBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all cursor-pointer text-white/55 hover:text-white border border-transparent';
+          el.timerSubCaption.textContent = `FINAL TARGET: -${state.targetAmount} ${state.unit.toUpperCase()} • DUE ${formatShortDate(state.targetDate)}`;
+        } else {
+          el.modeMilestoneBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          el.modeFinalBtn.className = 'px-3.5 sm:px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase transition-all cursor-pointer text-white/55 hover:text-white border border-transparent';
+          el.timerSubCaption.textContent = nextM
+            ? `NEXT: ${nextM.title.toUpperCase()} (-${nextM.targetLoss} ${state.unit.toUpperCase()}) • DUE ${formatShortDate(nextM.date)}`
+            : 'ALL MILESTONES COMPLETED';
+        }
+
+        // Progress summary
+        const pct = state.targetAmount > 0 ? Math.min(100, Math.round((state.currentLost / state.targetAmount) * 100)) : 0;
+        el.progressSummaryBadge.textContent = `${state.currentLost.toFixed(1)} / ${state.targetAmount} ${state.unit.toUpperCase()} LOST`;
+        el.overallPercentLabel.textContent = `${pct}% COMPLETE`;
+        el.quickWeightDisplay.textContent = `${state.currentLost.toFixed(1)} ${state.unit}`;
+
+        // Render milestone track
+        const sorted = [...state.milestones].sort((a, b) => a.date.localeCompare(b.date));
+        const activeId = nextM ? nextM.id : null;
+        const completedCount = sorted.filter(m => m.completed).length;
+        const fillPct = sorted.length > 0 ? (completedCount / sorted.length) * 100 : 0;
+        el.trackFillLine.style.width = `${Math.max(fillPct, pct)}%`;
+
+        // Responsive columns based on milestone count
+        const colsClass = sorted.length <= 2 ? 'sm:grid-cols-2' : sorted.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4';
+        el.milestoneTrackGrid.className = `grid grid-cols-2 ${colsClass} gap-3 sm:gap-4 relative z-10`;
+
+        el.milestoneTrackGrid.innerHTML = sorted.map((m) => {
+          const isCompleted = m.completed;
+          const isActive = !isCompleted && m.id === activeId;
+
+          const dotClass = isCompleted
+            ? 'bg-emerald-400 border-emerald-300 shadow-[0_0_14px_#22c55e]'
+            : isActive
+              ? 'bg-emerald-950 border-emerald-400 active-dot-pulse'
+              : 'bg-zinc-900 border-white/25';
+
+          const cardClass = isCompleted
+            ? 'border-emerald-500/40 bg-emerald-950/30'
+            : isActive
+              ? 'border-emerald-400/50 bg-black/65 shadow-[0_0_20px_rgba(34,197,94,0.12)]'
+              : 'border-white/10 bg-black/45 opacity-75 hover:opacity-100';
+
+          return `
+            <button type="button" data-milestone-id="${m.id}" class="milestone-card group flex flex-col items-center text-center p-3 rounded-xl border backdrop-blur-md transition-all cursor-pointer ${cardClass}">
+              <div class="w-4 h-4 rounded-full border-2 mb-2.5 flex items-center justify-center transition-all ${dotClass}">
+                ${isCompleted ? '<svg class="w-2.5 h-2.5 text-black" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </div>
+              <div class="font-mono font-bold text-sm sm:text-base ${isCompleted ? 'text-emerald-300' : isActive ? 'text-white' : 'text-white/75'}">
+                -${m.targetLoss} ${state.unit}
+              </div>
+              <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-white/60 mt-0.5 truncate max-w-full">
+                ${m.title}
+              </div>
+              <div class="text-[9px] font-mono tracking-widest uppercase ${isCompleted ? 'text-emerald-400/80' : 'text-white/40'} mt-1">
+                ${formatShortDate(m.date)}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        // Attach click handlers to milestone cards
+        el.milestoneTrackGrid.querySelectorAll('.milestone-card').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            if (document.body.classList.contains('lock-mode')) return;
+            e.stopPropagation();
+            const id = btn.getAttribute('data-milestone-id');
+            const m = state.milestones.find(item => item.id === id);
+            if (!m) return;
+            m.completed = !m.completed;
+            if (m.completed && state.currentLost < m.targetLoss) {
+              state.currentLost = Number(m.targetLoss);
+            }
+            saveState();
+            renderMainUI();
+            tick();
+            showToast(m.completed ? `${m.title} Completed!` : `${m.title} Marked Pending`);
+          });
+        });
+      }
+
+      // =====================================================================
+      // SETTINGS MODAL & MILESTONE EDITOR
+      // =====================================================================
+      function openSettingsModal() {
+        resetConfirmArmed = false;
+        el.resetDefaultBtn.textContent = 'Reset Default';
+        el.inputGoalTitle.value = state.title;
+        el.inputTargetAmount.value = state.targetAmount;
+        el.inputUnit.value = state.unit;
+        el.inputCurrentLost.value = state.currentLost;
+        el.inputTargetDate.value = state.targetDate;
+        draftMilestones = state.milestones.map(m => ({ ...m }));
+        renderMilestoneEditor();
+        el.settingsModal.classList.remove('hidden');
+        el.settingsModal.classList.add('flex');
+      }
+
+      function closeSettingsModal() {
+        el.settingsModal.classList.add('hidden');
+        el.settingsModal.classList.remove('flex');
+      }
+
+      function renderMilestoneEditor() {
+        const unit = el.inputUnit.value || 'kg';
+        el.milestoneEditorList.innerHTML = draftMilestones.map((m, idx) => `
+          <div class="p-3 rounded-xl bg-black/55 border border-white/10 grid grid-cols-1 sm:grid-cols-[auto_1fr_95px_135px_auto] gap-2.5 items-center">
+            <label class="flex items-center gap-2 cursor-pointer" title="Mark Completed">
+              <input type="checkbox" data-idx="${idx}" class="m-edit-done w-4 h-4 accent-emerald-500 rounded cursor-pointer" ${m.completed ? 'checked' : ''} />
+              <span class="sm:hidden text-xs text-white/60">Completed</span>
+            </label>
+            <input type="text" data-idx="${idx}" value="${m.title.replace(/"/g, '&quot;')}" placeholder="Milestone Title" class="m-edit-title px-3 py-1.5 rounded-lg bg-black/70 border border-white/15 focus:border-emerald-400 focus:outline-none text-xs font-semibold text-white" />
+            <div class="relative">
+              <input type="number" step="0.5" min="0" data-idx="${idx}" value="${m.targetLoss}" class="m-edit-loss w-full px-2.5 py-1.5 pr-8 rounded-lg bg-black/70 border border-white/15 focus:border-emerald-400 focus:outline-none text-xs font-mono text-emerald-300" />
+              <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-white/40 uppercase">${unit}</span>
+            </div>
+            <input type="date" data-idx="${idx}" value="${m.date}" class="m-edit-date px-2.5 py-1.5 rounded-lg bg-black/70 border border-white/15 focus:border-emerald-400 focus:outline-none text-xs font-mono text-white" />
+            <button type="button" data-idx="${idx}" class="m-edit-del p-1.5 rounded-lg text-white/40 hover:text-red-400 hover:bg-red-500/10 transition cursor-pointer justify-self-end" title="Delete Milestone">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        `).join('');
+
+        // Bind editor inputs
+        el.milestoneEditorList.querySelectorAll('.m-edit-done').forEach(inp => {
+          inp.addEventListener('change', e => {
+            draftMilestones[Number(e.target.dataset.idx)].completed = e.target.checked;
+          });
+        });
+        el.milestoneEditorList.querySelectorAll('.m-edit-title').forEach(inp => {
+          inp.addEventListener('input', e => {
+            draftMilestones[Number(e.target.dataset.idx)].title = e.target.value;
+          });
+        });
+        el.milestoneEditorList.querySelectorAll('.m-edit-loss').forEach(inp => {
+          inp.addEventListener('input', e => {
+            draftMilestones[Number(e.target.dataset.idx)].targetLoss = Math.max(0, parseFloat(e.target.value) || 0);
+          });
+        });
+        el.milestoneEditorList.querySelectorAll('.m-edit-date').forEach(inp => {
+          inp.addEventListener('change', e => {
+            draftMilestones[Number(e.target.dataset.idx)].date = e.target.value;
+          });
+        });
+        el.milestoneEditorList.querySelectorAll('.m-edit-del').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const idx = Number(e.currentTarget.dataset.idx);
+            draftMilestones.splice(idx, 1);
+            renderMilestoneEditor();
+          });
+        });
+      }
+
+      // Auto-split generator
+      el.autoSplitBtn.addEventListener('click', () => {
+        const count = Number(el.autoSplitCount.value) || 4;
+        const totalTarget = Math.max(0.5, parseFloat(el.inputTargetAmount.value) || 8);
+        const now = new Date();
+        const parts = (el.inputTargetDate.value || state.targetDate).split('-');
+        const endDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const totalDays = Math.max(count, Math.round((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
+
+        draftMilestones = [];
+        for (let i = 1; i <= count; i++) {
+          const frac = i / count;
+          const loss = Number((totalTarget * frac).toFixed(1));
+          const mDate = addDays(now, Math.round(totalDays * frac));
+          draftMilestones.push({
+            id: `m_${Date.now()}_${i}`,
+            title: i === count ? 'Final Goal' : `Milestone ${i}`,
+            targetLoss: loss,
+            date: toDateInputString(mDate),
+            completed: false,
+          });
+        }
+        renderMilestoneEditor();
+        showToast(`Split into ${count} milestones`);
+      });
+
+      // Duration quick presets
+      document.querySelectorAll('.preset-dur-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const months = Number(btn.dataset.months) || 2;
+          const d = addDays(new Date(), months * 30);
+          el.inputTargetDate.value = toDateInputString(d);
+          const amt = parseFloat(el.inputTargetAmount.value) || 8;
+          const unit = el.inputUnit.value === 'lbs' ? 'LBS' : 'KGS';
+          el.inputGoalTitle.value = `LOSE ${amt} ${unit} IN ${months} ${months === 1 ? 'MONTH' : 'MONTHS'}`;
+        });
+      });
+
+      el.addMilestoneBtn.addEventListener('click', () => {
+        const last = draftMilestones[draftMilestones.length - 1];
+        draftMilestones.push({
+          id: `m_${Date.now()}`,
+          title: `Milestone ${draftMilestones.length + 1}`,
+          targetLoss: last ? Number((last.targetLoss + 1).toFixed(1)) : 2,
+          date: el.inputTargetDate.value || state.targetDate,
+          completed: false,
+        });
+        renderMilestoneEditor();
+      });
+
+      el.inputUnit.addEventListener('change', renderMilestoneEditor);
+
+      // Save settings
+      el.saveSettingsBtn.addEventListener('click', () => {
+        state.title = (el.inputGoalTitle.value.trim() || 'LOSE 8 KGS IN 2 MONTHS').toUpperCase();
+        state.targetAmount = Math.max(0.5, parseFloat(el.inputTargetAmount.value) || 8);
+        state.unit = el.inputUnit.value || 'kg';
+        state.currentLost = Math.max(0, parseFloat(el.inputCurrentLost.value) || 0);
+        state.targetDate = el.inputTargetDate.value || state.targetDate;
+        state.milestones = draftMilestones.length > 0 ? draftMilestones : createDefaultState().milestones;
+        saveState();
+        renderMainUI();
+        tick();
+        closeSettingsModal();
+        showToast('Goal & Milestones Saved');
+      });
+
+      // Reset default (2-click safe confirmation without confirm())
+      el.resetDefaultBtn.addEventListener('click', () => {
+        if (!resetConfirmArmed) {
+          resetConfirmArmed = true;
+          el.resetDefaultBtn.textContent = 'Click Again to Confirm';
+          return;
+        }
+        state = createDefaultState();
+        saveState();
+        renderMainUI();
+        tick();
+        closeSettingsModal();
+        showToast('Reset to Default (8 kg / 2 Months)');
+      });
+
+      // Quick weight +/- controls
+      el.incWeightBtn.addEventListener('click', () => {
+        state.currentLost = Number((state.currentLost + 0.5).toFixed(1));
+        // Auto-complete milestones reached
+        state.milestones.forEach(m => {
+          if (state.currentLost >= m.targetLoss) m.completed = true;
+        });
+        saveState();
+        renderMainUI();
+        tick();
+      });
+
+      el.decWeightBtn.addEventListener('click', () => {
+        state.currentLost = Math.max(0, Number((state.currentLost - 0.5).toFixed(1)));
+        saveState();
+        renderMainUI();
+        tick();
+      });
+
+      // Mode toggle pills
+      el.modeFinalBtn.addEventListener('click', () => {
+        state.timerMode = 'final';
+        saveState();
+        renderMainUI();
+        tick();
+      });
+      el.modeMilestoneBtn.addEventListener('click', () => {
+        state.timerMode = 'milestone';
+        saveState();
+        renderMainUI();
+        tick();
+      });
+
+      // Modal open/close
+      el.openSettingsBtn.addEventListener('click', openSettingsModal);
+      el.closeSettingsBtn.addEventListener('click', closeSettingsModal);
+      el.cancelSettingsBtn.addEventListener('click', closeSettingsModal);
+      el.settingsModal.addEventListener('click', (e) => {
+        if (e.target === el.settingsModal) closeSettingsModal();
+      });
+
+      // Clean Lock Screen Mode Toggle
+      el.toggleLockModeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.body.classList.add('lock-mode');
+      });
+
+      // Tap anywhere to exit Lock Screen Mode
+      document.body.addEventListener('click', () => {
+        if (document.body.classList.contains('lock-mode')) {
+          document.body.classList.remove('lock-mode');
+        }
+      });
+
+      // =====================================================================
+      // DOWNLOAD LOCK SCREEN WALLPAPER (HTML5 Canvas High-Res PNG Export)
+      // =====================================================================
+      el.downloadWallpaperBtn.addEventListener('click', () => {
+        try {
+          const isMobile = window.innerWidth < 768;
+          const W = isMobile ? 1080 : 1920;
+          const H = isMobile ? 1920 : 1080;
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+
+          // 1. Obsidian base
+          ctx.fillStyle = '#030504';
+          ctx.fillRect(0, 0, W, H);
+
+          // 2. Volumetric emerald radial glow
+          const glow = ctx.createRadialGradient(W * 0.5, H * 0.34, 20, W * 0.5, H * 0.38, Math.max(W, H) * 0.52);
+          glow.addColorStop(0, 'rgba(74, 222, 128, 0.34)');
+          glow.addColorStop(0.4, 'rgba(22, 163, 74, 0.14)');
+          glow.addColorStop(1, 'rgba(3, 5, 4, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, W, H);
+
+          // 3. Architectural A-Frame Silhouette
+          ctx.save();
+          ctx.fillStyle = '#070b09';
+          ctx.strokeStyle = 'rgba(74, 222, 128, 0.22)';
+          ctx.lineWidth = 3;
+
+          // Left diagonal pillar
+          ctx.beginPath();
+          ctx.moveTo(W * 0.38, 0);
+          ctx.lineTo(W * 0.52, 0);
+          ctx.lineTo(W * 0.2, H);
+          ctx.lineTo(W * 0.04, H);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Right vertical pillar
+          ctx.beginPath();
+          ctx.moveTo(W * 0.6, 0);
+          ctx.lineTo(W * 0.78, 0);
+          ctx.lineTo(W * 0.8, H);
+          ctx.lineTo(W * 0.6, H);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+
+          // 4. Vignette
+          const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.2, W / 2, H / 2, Math.max(W, H) * 0.75);
+          vig.addColorStop(0, 'rgba(0,0,0,0)');
+          vig.addColorStop(1, 'rgba(2,3,2,0.88)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(0, 0, W, H);
+
+          // 5. Goal Headline
+          const centerY = isMobile ? H * 0.46 : H * 0.48;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = 'rgba(255,255,255,0.4)';
+          ctx.shadowBlur = 18;
+          ctx.font = `800 ${isMobile ? 34 : 44}px Montserrat, sans-serif`;
+          ctx.fillText(state.title, W / 2, centerY - (isMobile ? 95 : 110));
+
+          // 6. Countdown Digits
+          const targetStr = state.timerMode === 'milestone' && getNextMilestone() ? getNextMilestone().date : state.targetDate;
+          const cd = computeCountdown(targetStr);
+          const units = [
+            { val: cd.months, lbl: 'MONTHS', green: false },
+            { val: cd.days, lbl: 'DAYS', green: false },
+            { val: cd.hours, lbl: 'HOURS', green: false },
+            { val: cd.minutes, lbl: 'MINUTES', green: true },
+            { val: cd.seconds, lbl: 'SECONDS', green: true },
+          ];
+          const spacing = isMobile ? 185 : 250;
+          const startX = W / 2 - spacing * 2;
+          const digitSize = isMobile ? 92 : 132;
+
+          units.forEach((u, i) => {
+            const x = startX + i * spacing;
+            ctx.font = `700 ${digitSize}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = u.green ? '#2ee66b' : '#ffffff';
+            ctx.shadowColor = u.green ? 'rgba(46,230,107,0.65)' : 'rgba(255,255,255,0.35)';
+            ctx.shadowBlur = 24;
+            ctx.fillText(u.val, x, centerY + 10);
+
+            if (i < units.length - 1) {
+              ctx.fillStyle = i >= 2 ? 'rgba(46,230,107,0.8)' : 'rgba(255,255,255,0.75)';
+              ctx.fillText(':', x + spacing / 2, centerY + 2);
+            }
+
+            ctx.shadowBlur = 0;
+            ctx.font = `700 ${isMobile ? 16 : 18}px Montserrat, sans-serif`;
+            ctx.fillStyle = u.green ? 'rgba(46,230,107,0.8)' : 'rgba(255,255,255,0.65)';
+            ctx.fillText(u.lbl, x, centerY + (isMobile ? 54 : 64));
+          });
+
+          // 7. Milestones Row
+          const sorted = [...state.milestones].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
+          const mY = centerY + (isMobile ? 190 : 185);
+          const mSpacing = Math.min(isMobile ? 220 : 280, (W - 160) / Math.max(1, sorted.length));
+          const mStartX = W / 2 - ((sorted.length - 1) * mSpacing) / 2;
+
+          sorted.forEach((m, i) => {
+            const x = mStartX + i * mSpacing;
+            ctx.beginPath();
+            ctx.arc(x, mY, 9, 0, Math.PI * 2);
+            ctx.fillStyle = m.completed ? '#2ee66b' : '#18181b';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = m.completed ? '#86efac' : 'rgba(255,255,255,0.3)';
+            ctx.stroke();
+
+            ctx.font = `700 ${isMobile ? 24 : 26}px "JetBrains Mono", monospace`;
+            ctx.fillStyle = m.completed ? '#4ade80' : '#ffffff';
+            ctx.fillText(`-${m.targetLoss} ${state.unit}`, x, mY + 42);
+
+            ctx.font = `600 ${isMobile ? 15 : 16}px Montserrat, sans-serif`;
+            ctx.fillStyle = 'rgba(255,255,255,0.55)';
+            ctx.fillText(formatShortDate(m.date), x, mY + 68);
+          });
+
+          const link = document.createElement('a');
+          link.download = `countdown-wallpaper-${W}x${H}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast(`Wallpaper Exported (${W}x${H})`);
+        } catch (err) {
+          console.error(err);
+          showToast('Wallpaper export failed');
+        }
+      });
+
+      // =====================================================================
+      // SUBTLE FLOATING DUST PARTICLES (Responsive Canvas)
+      // =====================================================================
+      const dustCanvas = document.getElementById('dustCanvas');
+      const dCtx = dustCanvas.getContext('2d');
+      let particles = [];
+
+      function resizeDustCanvas() {
+        dustCanvas.width = window.innerWidth;
+        dustCanvas.height = window.innerHeight;
+        const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 26000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * dustCanvas.width,
+          y: Math.random() * dustCanvas.height,
+          r: Math.random() * 1.6 + 0.4,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -Math.random() * 0.25 - 0.05,
+          a: Math.random() * 0.45 + 0.1,
+        }));
+      }
+
+      function animateDust() {
+        dCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) {
+            p.y = dustCanvas.height + 10;
+            p.x = Math.random() * dustCanvas.width;
+          }
+          if (p.x < -10) p.x = dustCanvas.width + 10;
+          if (p.x > dustCanvas.width + 10) p.x = -10;
+
+          dCtx.beginPath();
+          dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          dCtx.fillStyle = `rgba(134, 239, 172, ${p.a})`;
+          dCtx.fill();
+        }
+        requestAnimationFrame(animateDust);
+      }
+
+      // Initialize on load
+      window.addEventListener('resize', resizeDustCanvas);
+      window.onload = function () {
+        resizeDustCanvas();
+        animateDust();
+        renderMainUI();
+        tick();
+        setInterval(tick, 1000);
+      };
+    })();
+  </script>
+</body>
+</html>
