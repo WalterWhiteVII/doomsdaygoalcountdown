@@ -297,6 +297,13 @@
         </svg>
         <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Wallpaper</span>
       </button>
+
+      <a id="standalonePreviewLink" href="https://walterwhitevii.github.io/doomsdaygoalcountdown/doomsday_fitness_countdown.html" target="_blank" rel="noopener noreferrer" title="Open standalone countdown" aria-label="Open standalone countdown" class="glass-btn p-2.5 sm:p-3 rounded-xl text-white/85 hover:text-emerald-300 flex items-center gap-2 hidden">
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5h5v5m-9 4L19 5M19 13v5a1 1 0 01-1 1H6a1 1 0 01-1-1V6a1 1 0 011-1h5" />
+        </svg>
+        <span class="hidden md:inline text-xs font-semibold tracking-wider uppercase">Standalone</span>
+      </a>
     </div>
   </header>
 
@@ -654,6 +661,10 @@
         toastContainer: document.getElementById('toastContainer'),
         toastMessage: document.getElementById('toastMessage'),
       };
+
+      if (new URLSearchParams(window.location.search).get('from') === 'google-sites') {
+        document.getElementById('standalonePreviewLink').classList.remove('hidden');
+      }
 
       // Toast helper
       let toastTimer = null;

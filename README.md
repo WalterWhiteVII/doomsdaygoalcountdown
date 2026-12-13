@@ -4,9 +4,11 @@ A customizable fitness countdown for tracking progress toward a weight-loss goal
 
 ## Preview
 
-[Open the live Doomsday Goal Countdown](https://sites.google.com/view/doomsdaygoalcountdown/full-page-embed). Google Sites displays its site header on published pages.
+[Open the standalone countdown without the Google Sites header](https://walterwhitevii.github.io/doomsdaygoalcountdown/).
 
-The published site uses a black-and-emerald theme.
+[Open the Google Sites version](https://sites.google.com/view/doomsdaygoalcountdown); Google Sites displays its site header on published pages. The embedded countdown includes a link to the standalone version.
+
+The Google Sites version uses a black-and-emerald theme.
 
 ## Run locally
 
