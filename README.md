@@ -4,7 +4,7 @@ A customizable fitness countdown for tracking progress toward a weight-loss goal
 
 ## Preview
 
-[Open the live Doomsday Goal Countdown](https://sites.google.com/view/doomsdaygoalcountdown)
+[Open the live Doomsday Goal Countdown](https://sites.google.com/view/doomsdaygoalcountdown/full-page-embed) without the Google Sites title bar.
 
 The published site uses a black-and-emerald theme.
 
